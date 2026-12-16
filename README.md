@@ -34,3 +34,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Team development standards
+
+See [AGENTS.md](AGENTS.md) for the shared rules, Git workflow and verification
+commands. Read the relevant [code examples](docs/code-examples.md) before
+changing components, types or page composition. Codex reads `AGENTS.md`;
+Claude Code uses the import in `CLAUDE.md`.
