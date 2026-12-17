@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { MovieList } from "@/components/movies/MovieList";
+import { MovieSearch } from "@/components/movies/MovieSearch";
 import { getMovies } from "@/lib/api/movies";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export default async function MoviesPage() {
   return (
     <main className="p-s">
       <h1 className="mb-s text-3xl font-semibold">Film</h1>
-      <MovieList movies={movies} />
+      <MovieSearch movies={movies} />
     </main>
   );
 }
