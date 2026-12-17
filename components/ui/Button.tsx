@@ -3,25 +3,28 @@ import type { VariantProps } from "class-variance-authority";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-const getButtonClasses = cva("border font-semibold", {
-  variants: {
-    variant: {
-      primary: "border-transparent bg-[#4f46e5] text-white",
-      secondary: "border-current bg-white text-[#4f46e5]",
-      neutral: "border-gray-300 bg-white text-gray-900",
-      danger: "border-transparent bg-[#b42318] text-white",
-      dangerOutline: "border-current bg-white text-[#b42318]",
+const getButtonClasses = cva(
+  "inline-flex items-center justify-center border font-semibold",
+  {
+    variants: {
+      variant: {
+        primary: "border-transparent bg-purple text-white",
+        secondary: "border-current bg-white text-purple",
+        neutral: "border-medium-grey bg-white text-dark-grey",
+        danger: "border-transparent bg-warning-red text-white",
+        dangerOutline: "border-current bg-white text-warning-red",
+      },
+      size: {
+        sm: "min-h-ml rounded-lg px-xs text-sm",
+        md: "min-h-lg rounded-xl px-s text-md",
+      },
     },
-    size: {
-      sm: "min-h-10 rounded-lg px-4 text-sm",
-      md: "min-h-12 rounded-xl px-5 text-base",
+    defaultVariants: {
+      variant: "primary",
+      size: "md",
     },
   },
-  defaultVariants: {
-    variant: "primary",
-    size: "md",
-  },
-});
+);
 
 type NativeButtonProps = ComponentProps<"button"> & {
   href?: never;
@@ -29,8 +32,6 @@ type NativeButtonProps = ComponentProps<"button"> & {
 
 type LinkButtonProps = Omit<ComponentProps<typeof Link>, "href" | "type"> & {
   href: string;
-  disabled?: never;
-  type?: never;
 };
 
 type ButtonProps = VariantProps<typeof getButtonClasses> &
