@@ -40,7 +40,8 @@ creating or changing components, types or page composition.
 ## Code and components
 
 - Use explicit prop types; avoid `any` and assertions that hide type errors.
-- Use English identifiers, PascalCase components and kebab-case filenames.
+- Use English identifiers and PascalCase components. Name component files in
+  PascalCase (`MovieCard.tsx`); use kebab-case for all other files.
 - Name hooks `useSomething`, in files such as `use-movies.ts`.
 - Use named exports with `export function`; follow Next.js exports for route files.
 - Import directly from files: `@/` across directories, relative paths within one.
