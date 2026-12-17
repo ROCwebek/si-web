@@ -49,6 +49,8 @@ creating or changing components, types or page composition.
 - Use two spaces, semicolons, double quotes and trailing commas.
 - Give components a clear responsibility; extract for reuse or distinct behavior.
   Use native HTML for simple markup instead of unnecessary wrapper components.
+- Reuse shared UI for different actions. Do not create action-specific wrappers
+  such as `DeleteMovieButton` unless they have a concrete, separate responsibility.
 - Pass data and callbacks through props; use `children` for supplied content.
   Keep domain actions in feature components, outside shared UI.
 
