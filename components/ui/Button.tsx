@@ -30,8 +30,9 @@ type NativeButtonProps = ComponentProps<"button"> & {
   href?: never;
 };
 
-type LinkButtonProps = Omit<ComponentProps<typeof Link>, "href" | "type"> & {
+type LinkButtonProps = Omit<ComponentProps<typeof Link>, "href"> & {
   href: string;
+  type?: never;
 };
 
 type ButtonProps = VariantProps<typeof getButtonClasses> &
