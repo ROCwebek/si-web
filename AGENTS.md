@@ -58,6 +58,12 @@ creating or changing components, types or page composition.
 ## Styling
 
 - Reuse existing UI components before creating new implementations.
+- Use one named `Button` component for actions and button-styled navigation.
+  With `href`, render `next/link`; without it, render a native button. Do not
+  create a separate `ButtonLink`, an `asChild` API or a generic polymorphic wrapper.
+- Keep Button's CVA definition and prop types in its component file. Use a typed
+  union of native button/Link props; default buttons to `type="button"` and allow
+  native `disabled` only on the button branch. Never nest links and buttons.
 - Use CVA for visual variants and derive their prop types with `VariantProps`.
   Add only variants and sizes required by the current task.
 - Keep styling definitions local unless multiple components share them.
