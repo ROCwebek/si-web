@@ -36,11 +36,6 @@ it renders a native button. Both branches use the same local CVA definition.
 The form owner handles submission and supplies pending state; Button has no
 API, session or domain logic.
 
-These examples describe the agreed target API. The current implementation is
-still `components/ui/button.tsx` and supports buttons only. Implement and rename
-it to `Button.tsx` when that component task is requested; do not create or change
-application code merely because it appears in this documentation.
-
 ```tsx
 // components/reviews/ReviewActions.tsx
 
@@ -106,8 +101,6 @@ type NativeButtonProps = ComponentProps<"button"> & {
 
 type LinkButtonProps = Omit<ComponentProps<typeof Link>, "href" | "type"> & {
   href: string;
-  disabled?: never;
-  type?: never;
 };
 
 type ButtonProps = VariantProps<typeof getButtonClasses> &
