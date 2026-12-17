@@ -27,6 +27,9 @@ export function MovieCard({ movie }: MovieCardProps) {
 
         <h2 className="mt-3xs">{movie.title}</h2>
         <p>{movie.release_year}</p>
+        {movie.genres.length > 0 && (
+          <p>{movie.genres.map((genre) => genre.name).join(", ")}</p>
+        )}
       </Link>
     </article>
   );

@@ -29,6 +29,9 @@ export function MovieDetails({ movie }: MovieDetailsProps) {
           {movie.release_year}
           {movie.runtime_minutes !== null && ` · ${movie.runtime_minutes} min`}
         </p>
+        {movie.genres.length > 0 && (
+          <p>{movie.genres.map((genre) => genre.name).join(", ")}</p>
+        )}
         <p className="mt-s">{movie.description ?? "Ingen beskrivelse."}</p>
       </div>
     </article>
