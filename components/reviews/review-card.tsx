@@ -35,4 +35,4 @@ export function ReviewCard({
       </Button>
     </article>
   );
-}
+} 
