@@ -64,6 +64,9 @@ creating or changing components, types or page composition.
 - Keep Button's CVA definition and prop types in its component file. Use a typed
   union of native button/Link props; default buttons to `type="button"` and allow
   native `disabled` only on the button branch. Never nest links and buttons.
+- Choose the Button form by purpose: navigation to a route uses `href`; an
+  action (submit, open, delete) has no `href`. Use `type="submit"` only to
+  submit a form.
 - Use CVA for visual variants and derive their prop types with `VariantProps`.
   Add only variants and sizes required by the current task.
 - Keep styling definitions local unless multiple components share them.
