@@ -1,5 +1,6 @@
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const getButtonClasses = cva("border font-semibold", {
@@ -22,23 +23,38 @@ const getButtonClasses = cva("border font-semibold", {
   },
 });
 
-type ButtonProps = ComponentProps<"button"> & VariantProps<typeof getButtonClasses>;
+type NativeButtonProps = ComponentProps<"button"> & {
+  href?: never;
+};
 
-export function Button({
-  type = "button",
-  variant,
-  size,
-  className,
-  children,
-  ...props
-}: ButtonProps) {
+type LinkButtonProps = Omit<ComponentProps<typeof Link>, "href" | "type"> & {
+  href: string;
+  disabled?: never;
+  type?: never;
+};
+
+type ButtonProps = VariantProps<typeof getButtonClasses> &
+  (NativeButtonProps | LinkButtonProps);
+
+export function Button(props: ButtonProps) {
+  if (props.href !== undefined) {
+    const { variant, size, className, ...linkProps } = props;
+
+    return (
+      <Link
+        className={getButtonClasses({ variant, size, className })}
+        {...linkProps}
+      />
+    );
+  }
+
+  const { variant, size, className, type = "button", ...buttonProps } = props;
+
   return (
     <button
       type={type}
       className={getButtonClasses({ variant, size, className })}
-      {...props}
-    >
-      {children}
-    </button>
+      {...buttonProps}
+    />
   );
 }
