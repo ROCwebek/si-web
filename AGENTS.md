@@ -59,7 +59,12 @@ creating or changing components, types or page composition.
   Add only variants and sizes required by the current task.
 - Keep styling definitions local unless multiple components share them.
 - Use `className` for external layout and variants for internal appearance.
-- Use Tailwind, shared theme values and the existing spacing scale.
+- Keep Tailwind minimal: add classes only for the requested layout and design.
+  Reuse theme values and the spacing scale; keep browser defaults where sufficient.
+- Do not automatically add shadows, transitions, animations, hover effects or
+  elaborate focus styles. Add alignment and responsive overrides only when needed.
+- Preserve the browser's visible keyboard focus. Never remove outlines without
+  a visible replacement; use one simple shared treatment if custom focus is needed.
 - Prefer canonical Tailwind utilities; use arbitrary values only when needed.
   Write complete class strings instead of constructing dynamic fragments.
 - Preserve native element behavior, semantic HTML, accessible names

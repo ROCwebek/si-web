@@ -47,7 +47,7 @@ type ReviewActionsProps = {
 
 export function ReviewActions({ isSubmitting }: ReviewActionsProps) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex gap-3">
       <Button type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Gemmer..." : "Gem anmeldelse"}
       </Button>
@@ -85,12 +85,12 @@ import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 
 export const getButtonClasses = cva(
-  "inline-flex items-center justify-center",
+  "rounded px-4 py-2",
   {
     variants: {
       variant: {
         primary: "bg-foreground text-background",
-        secondary: "border border-foreground text-foreground",
+        secondary: "border",
       },
     },
     defaultVariants: {
@@ -102,6 +102,12 @@ export const getButtonClasses = cva(
 export type ButtonVariantProps =
   VariantProps<typeof getButtonClasses>;
 ```
+
+Keep styling this small until the task needs more. The text-only button does
+not need flex alignment, gaps or decorative effects. Preserve browser keyboard
+focus rather than adding a stack of ring/outline utilities; never suppress it
+without a visible replacement. Add further states or responsive classes only
+when required by the actual behavior or design.
 
 Keep each component's own props in its separate file. Combine the native props
 with the shared CVA type, rather than redefining the variant names:
@@ -157,7 +163,7 @@ export function MovieCard({ movie }: MovieCardProps) {
   return (
     <article>
       <Link href={`/movies/${movie.movie_pk}`} className="block">
-        <div className="relative aspect-2/3 overflow-hidden rounded-md">
+        <div className="relative aspect-2/3">
           {movie.poster_url ? (
             <Image
               src={movie.poster_url}
@@ -171,7 +177,7 @@ export function MovieCard({ movie }: MovieCardProps) {
           )}
         </div>
 
-        <h2 className="mt-2 font-semibold">{movie.title}</h2>
+        <h2 className="mt-2">{movie.title}</h2>
       </Link>
     </article>
   );
@@ -210,7 +216,7 @@ export default async function MoviesPage() {
 
   return (
     <main>
-      <h1 className="mb-6 text-3xl font-semibold">Film</h1>
+      <h1 className="mb-6">Film</h1>
 
       {movies.length === 0 ? (
         <p>Der blev ikke fundet nogen film.</p>
