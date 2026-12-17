@@ -22,10 +22,15 @@ export async function getMovies(search?: string): Promise<Movie[]> {
   return response.json();
 }
 
-export async function getMovie(movieId: string): Promise<Movie> {
+export async function getMovie(movieId: string): Promise<Movie | null> {
   const response = await fetch(getApiUrl(`movies/${encodeURIComponent(movieId)}`), {
     cache: "no-store",
   });
+
+  // Unknown id (404) and malformed id (400) both mean the movie does not exist.
+  if (response.status === 404 || response.status === 400) {
+    return null;
+  }
 
   if (!response.ok) {
     throw new Error(`Movie request failed (HTTP ${response.status}).`);
