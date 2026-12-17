@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Button } from "@/components/ui/Button";
+import { Button } from "./ui/Button";
 
 type AdminNavigationProps = {
   logoutAction?: () => Promise<void>;
