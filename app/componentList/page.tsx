@@ -1,5 +1,5 @@
-import { AdminNavigation } from "@/components/admin-navigation";
-import { Button } from "@/components/ui/button";
+import { AdminNavigation } from "@/components/Admin-navigation";
+import { Button } from "@/components/ui/Button";
 
 export default function ComponentList() {
   return (
