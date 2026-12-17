@@ -26,20 +26,25 @@ export type Movie = {
 ```
 
 Import shared types with `import type`. Keep the component-specific props in
-the component file, as shown by `MovieCardProps` below. Shared variant types
-stay derived from `button-variants.ts`, rather than copied to `types/`.
+the component file, as shown by `MovieCardProps` below. Variant types stay
+derived from their local CVA definition rather than copied to `types/`.
 
-## Button and ButtonLink usage
+## One Button for actions and navigation
 
-Use the native `Button` for actions and `ButtonLink` for navigation with button
-styling. Import each directly from its file. The form owner handles submission
-and supplies `isSubmitting`; shared UI components do not contain review/API logic.
+Use one named `Button` component. `href` selects Next.js `Link`; without `href`,
+it renders a native button. Both branches use the same local CVA definition.
+The form owner handles submission and supplies pending state; Button has no
+API, session or domain logic.
+
+These examples describe the agreed target API. The current implementation is
+still `components/ui/button.tsx` and supports buttons only. Implement and rename
+it to `Button.tsx` when that component task is requested; do not create or change
+application code merely because it appears in this documentation.
 
 ```tsx
-// components/reviews/review-actions.tsx
+// components/reviews/ReviewActions.tsx
 
-import { Button } from "@/components/ui/button";
-import { ButtonLink } from "@/components/ui/button-link";
+import { Button } from "@/components/ui/Button";
 
 type ReviewActionsProps = {
   isSubmitting: boolean;
@@ -52,92 +57,95 @@ export function ReviewActions({ isSubmitting }: ReviewActionsProps) {
         {isSubmitting ? "Gemmer..." : "Gem anmeldelse"}
       </Button>
 
-      <ButtonLink href="/movies" variant="secondary">
+      <Button href="/movies" variant="secondary">
         Annuller
-      </ButtonLink>
+      </Button>
     </div>
   );
 }
 ```
 
-`Button` defaults to `type="button"`; submit behavior must be explicit.
-`ButtonLink` renders Next.js `Link` without a nested button or a disabled prop.
-Both use `children`, native element props and the shared variant definition.
-`className` controls external layout; visual changes use agreed variants.
+Ordinary text links still use `next/link` directly. Link-style Buttons do not
+accept `disabled` or button `type`; omit the link when navigation is unavailable.
+Never nest a button inside a link or the reverse. No separate `ButtonLink`,
+`asChild` API or generic polymorphic component is needed.
 
-## CVA variant definitions
+## Local CVA definition and native props
 
-Use CVA (`class-variance-authority`) for visual variants. The dependency is
-agreed for implementation; add it when implementing variants if it is not
-already installed. Do not mix CVA with custom class-map selection helpers.
+Use CVA (`class-variance-authority`) and derive variant props with `VariantProps`.
+Keep the styles and prop definitions in the Button file because one component
+owns both rendering branches. Do not add a separate `button-variants.ts` for this.
 
-Define shared base classes, variants and defaults with `cva`. Derive the prop
-type with `VariantProps`. Keep a definition local when only one component
-uses it; extract it when multiple components share it, as Button/ButtonLink do.
+The following classes illustrate the mechanism using existing theme tokens;
+they do not replace the implementation's agreed design or existing variants.
+Keep base styles minimal and add only variants/sizes required by actual tasks.
 
-The following variant names and CSS values illustrate the mechanism, not an
-agreed group design. Add only the variants and sizes a concrete task needs.
-
-```ts
-// components/ui/button-variants.ts
+```tsx
+// components/ui/Button.tsx
 
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
-
-export const getButtonClasses = cva(
-  "rounded px-4 py-2",
-  {
-    variants: {
-      variant: {
-        primary: "bg-foreground text-background",
-        secondary: "border",
-      },
-    },
-    defaultVariants: {
-      variant: "primary",
-    },
-  },
-);
-
-export type ButtonVariantProps =
-  VariantProps<typeof getButtonClasses>;
-```
-
-Keep styling this small until the task needs more. The text-only button does
-not need flex alignment, gaps or decorative effects. Preserve browser keyboard
-focus rather than adding a stack of ring/outline utilities; never suppress it
-without a visible replacement. Add further states or responsive classes only
-when required by the actual behavior or design.
-
-Keep each component's own props in its separate file. Combine the native props
-with the shared CVA type, rather than redefining the variant names:
-
-```ts
-// Prop types in components/ui/button.tsx
-
-import type { ComponentProps } from "react";
-
-import type { ButtonVariantProps } from "./button-variants";
-
-type ButtonProps = ComponentProps<"button"> & ButtonVariantProps;
-```
-
-```ts
-// Prop types in components/ui/button-link.tsx
-
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-import type { ButtonVariantProps } from "./button-variants";
+const getButtonClasses = cva("rounded-md px-s py-3xs", {
+  variants: {
+    variant: {
+      primary: "bg-purple text-white",
+      secondary: "border border-purple text-purple",
+    },
+  },
+  defaultVariants: {
+    variant: "primary",
+  },
+});
 
-type ButtonLinkProps = ComponentProps<typeof Link> & ButtonVariantProps;
+type NativeButtonProps = ComponentProps<"button"> & {
+  href?: never;
+};
+
+type LinkButtonProps = Omit<ComponentProps<typeof Link>, "href" | "type"> & {
+  href: string;
+  disabled?: never;
+  type?: never;
+};
+
+type ButtonProps = VariantProps<typeof getButtonClasses> &
+  (NativeButtonProps | LinkButtonProps);
+
+export function Button(props: ButtonProps) {
+  if (props.href !== undefined) {
+    const { variant, className, ...linkProps } = props;
+
+    return (
+      <Link
+        className={getButtonClasses({ variant, className })}
+        {...linkProps}
+      />
+    );
+  }
+
+  const { variant, className, type = "button", ...buttonProps } = props;
+
+  return (
+    <button
+      type={type}
+      className={getButtonClasses({ variant, className })}
+      {...buttonProps}
+    />
+  );
+}
 ```
 
-In both component implementations, import `getButtonClasses` from
-`./button-variants` and set `className` to
-`getButtonClasses({ variant, className })`. CVA combines these classes; use
-variants for visual changes and reserve `className` for external layout.
-Keep native disabled behavior in Button, not in the CVA variant model.
+Use a string `href` for the project's link destinations. The union preserves
+the remaining native props for each element. The `href` check narrows
+the branch without `any` or type assertions. `children` passes through with the
+other native props. Explicit submit buttons use `type="submit"`; normal buttons
+default to `type="button"`.
+
+CVA combines the classes. Reserve `className` for external layout and variants
+for internal appearance. Preserve browser keyboard focus; do not add decorative
+states or remove outlines automatically.
 
 See the [CVA variant guide](https://cva.style/getting-started/variants/) and
 [type extraction](https://cva.style/getting-started/typescript/) for the API.
