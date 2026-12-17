@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import type { SubmitEvent } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { ErrorMessage } from "@/components/ui/ErrorMessage";
 import { InputField } from "@/components/ui/InputField";
 import type { LoginFormState } from "@/types/auth";
