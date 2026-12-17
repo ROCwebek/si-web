@@ -8,7 +8,7 @@ type ReviewCardProps = {
 
 export function ReviewCard({ review, actions }: ReviewCardProps) {
   return (
-    <article className="flex min-w-0 flex-col gap-xs rounded-lg border border-light-grey bg-white p-s text-md text-[#1b1f2a] [overflow-wrap:anywhere] lg:p-sm">
+    <article className="flex min-w-0 flex-col gap-xs rounded-lg border border-light-grey bg-white p-s text-md text-[#1b1f2a] wrap-anywhere lg:p-sm">
       <header className="flex items-start justify-between gap-s font-bold">
         <h3>{review.user_name}</h3>
         <span className="flex shrink-0 items-center gap-4xs text-orange">
