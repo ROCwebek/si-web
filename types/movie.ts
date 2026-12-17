@@ -1,3 +1,5 @@
+import type { Genre } from "@/types/genre";
+
 export type Movie = {
   movie_pk: string;
   title: string;
@@ -5,6 +7,7 @@ export type Movie = {
   description: string | null;
   runtime_minutes: number | null;
   poster_url: string | null;
+  genres: Genre[];
 };
 
 export type CreateMovieInput = {
