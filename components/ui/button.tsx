@@ -12,8 +12,8 @@ const getButtonClasses = cva("border font-semibold", {
       dangerOutline: "border-current bg-white text-[#b42318]",
     },
     size: {
-      sm: "min-h-10 rounded-lg px-4 text-sm lg:px-5",
-      md: "min-h-12 rounded-xl px-5 text-base lg:px-7",
+      sm: "min-h-10 rounded-lg px-4 text-sm",
+      md: "min-h-12 rounded-xl px-5 text-base",
     },
   },
   defaultVariants: {
