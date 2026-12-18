@@ -3,9 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { createMovie } from "@/lib/api/movies";
+import { createMovie, deleteMovie } from "@/lib/api/movies";
 import { requireAdmin } from "@/lib/require-admin";
-import type { MovieFormState } from "@/types/movie";
+import type { MovieDeleteState, MovieFormState } from "@/types/movie";
+
+const deleteFailedState: MovieDeleteState = {
+  error: "Kunne ikke slette filmen. Prøv igen senere.",
+};
 
 function getText(formData: FormData, name: string): string {
   return String(formData.get(name) ?? "").trim();
@@ -61,4 +65,25 @@ export async function createMovieAction(
 
   revalidatePath("/movies");
   redirect(`/movies/${movie.movie_pk}`);
+}
+
+export async function deleteMovieAction(
+  _previousState: MovieDeleteState,
+  formData: FormData,
+): Promise<MovieDeleteState> {
+  const accessToken = await requireAdmin();
+  const movieId = String(formData.get("movie_id") ?? "").trim();
+
+  if (!movieId) {
+    return deleteFailedState;
+  }
+
+  try {
+    await deleteMovie(movieId, accessToken);
+  } catch {
+    return deleteFailedState;
+  }
+
+  revalidatePath("/movies");
+  redirect("/movies");
 }

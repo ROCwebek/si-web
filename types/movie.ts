@@ -32,3 +32,7 @@ export type MovieFormState = {
     genre_ids: string[];
   };
 };
+
+export type MovieDeleteState = {
+  error: string;
+};
