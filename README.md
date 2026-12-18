@@ -1,43 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SeenIt – Web
 
-## Getting Started
+Administrationsside til SeenIt, udviklet som en del af vores eksamensprojekt.
 
-First, run the development server:
+Web bruges af administratorer til at administrere film, brugere og anmeldelser. Brugerappen ligger i det separate repository `si-mobile`.
+
+## Production
+
+[Åbn SeenIt Web](https://2-29-189-168.sslip.io/)
+
+Applikationen hostes på vores Hetzner-server med Docker Compose og Caddy til HTTPS. Login kræver en administratorkonto.
+
+## Teknologier
+
+- Next.js med App Router
+- React og TypeScript
+- Tailwind CSS
+- Vitest og Testing Library
+- NestJS-backend med PostgreSQL i separate repositories
+
+## Lokal opsætning
+
+Kræver Node.js 22 og npm.
 
 ```bash
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Åbn [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`.env.local` skal indeholde backendens adresse uden `/api`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+API_URL=https://api.2-29-189-168.sslip.io
+```
 
-## Learn More
+## Kommandoer
 
-To learn more about Next.js, take a look at the following resources:
+| Kommando | Formål |
+| --- | --- |
+| `npm run dev` | Start udviklingsserveren |
+| `npm run build` | Byg applikationen |
+| `npm start` | Start den byggede applikation |
+| `npm run lint` | Kør ESLint |
+| `npm test` | Kør tests |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Projektstruktur
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/`: sider, layouts og server actions.
+- `components/`: genbrugelige UI- og domænekomponenter.
+- `lib/api/`: kald til backenden.
+- `types/`: fælles TypeScript-typer.
 
-## Deploy on Vercel
+## Samarbejde og deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Vi arbejder på separate feature-branches fra opdateret `develop`. Ændringer gennemgås via pull requests til `develop`, og stabile ændringer merges videre til `main`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Efter godkendt CI på `main` bygger GitHub Actions et Docker-image og deployer web til Hetzner.
 
-## Team development standards
-
-See [AGENTS.md](AGENTS.md) for the shared rules, Git workflow and verification
-commands. Read the relevant [code examples](docs/code-examples.md) before
-changing components, types or page composition. Codex reads `AGENTS.md`;
-Claude Code uses the import in `CLAUDE.md`.
