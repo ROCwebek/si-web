@@ -23,7 +23,7 @@ export async function loginAction(
 
     const profile = await getMyProfile(result.data.access_token);
 
-    if (profile.role !== "admin") {
+    if (profile?.role !== "admin") {
       return { error: "Kun administratorer kan logge ind her.", email };
     }
 

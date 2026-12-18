@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Suspense } from "react";
 
-import { AdminNavigation } from "@/components/AdminNavigation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,9 +25,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <Suspense fallback={null}>
-          <AdminNavigation />
-        </Suspense>
         {children}
       </body>
     </html>

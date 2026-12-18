@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 
 import { MovieDetails } from "@/components/movies/MovieDetails";
 import { getMovie } from "@/lib/api/movies";
+import { requireAdmin } from "@/lib/require-admin";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/movies/[movieId]">): Promise<Metadata> {
+  await requireAdmin();
   const { movieId } = await params;
   const movie = await getMovie(movieId);
 
@@ -23,6 +25,7 @@ export async function generateMetadata({
 export default async function MoviePage({
   params,
 }: PageProps<"/movies/[movieId]">) {
+  await requireAdmin();
   const { movieId } = await params;
   const movie = await getMovie(movieId);
 
