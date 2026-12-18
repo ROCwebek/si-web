@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { MovieSearch } from "@/components/movies/MovieSearch";
+import { Button } from "@/components/ui/Button";
 import { getMovies } from "@/lib/api/movies";
 import { requireAdmin } from "@/lib/require-admin";
 
@@ -15,6 +16,9 @@ export default async function MoviesPage() {
   return (
     <main className="p-s">
       <h1 className="mb-s text-3xl font-semibold">Film</h1>
+      <Button href="/movies/new" className="mb-s">
+        Opret film
+      </Button>
       <MovieSearch movies={movies} />
     </main>
   );
