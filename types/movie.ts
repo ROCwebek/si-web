@@ -20,3 +20,7 @@ export type CreateMovieInput = {
 };
 
 export type UpdateMovieInput = Partial<Omit<CreateMovieInput, "genre_ids">>;
+
+export type MovieDeleteState = {
+  error: string;
+};
