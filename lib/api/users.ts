@@ -19,13 +19,17 @@ export async function getUsers(accessToken: string): Promise<User[]> {
   return response.json();
 }
 
-export async function getMyProfile(accessToken: string): Promise<User> {
+export async function getMyProfile(accessToken: string): Promise<User | null> {
   const response = await fetch(getApiUrl("users/my-profile"), {
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },
     cache: "no-store",
   });
+
+  if (response.status === 401 || response.status === 404) {
+    return null;
+  }
 
   if (!response.ok) {
     throw new Error(`User profile request failed (HTTP ${response.status}).`);
