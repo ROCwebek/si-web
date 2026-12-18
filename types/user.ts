@@ -6,3 +6,7 @@ export type User = {
   created_at: string;
   verified_at: string | null;
 };
+
+export type UserDeleteState = {
+  error: string;
+};
