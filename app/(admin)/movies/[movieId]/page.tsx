@@ -7,6 +7,7 @@ import { MovieDelete } from "@/components/movies/MovieDelete";
 import { MovieDetails } from "@/components/movies/MovieDetails";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { ReviewDelete } from "@/components/reviews/ReviewDelete";
+import { Button } from "@/components/ui/Button";
 import { getMovie } from "@/lib/api/movies";
 import { getMovieReviews } from "@/lib/api/reviews";
 import { requireAdmin } from "@/lib/require-admin";
@@ -43,14 +44,19 @@ export default async function MoviePage({
 
   return (
     <main className="p-s">
-      <MovieDetails movie={movie} />
-      <div className="mt-s">
-        <MovieDelete
-          action={deleteMovieAction}
-          movieId={movie.movie_pk}
-          movieTitle={movie.title}
-        />
-      </div>
+      <Button href="/movies" variant="neutral" size="sm" className="mb-s">
+        Tilbage til film
+      </Button>
+      <MovieDetails
+        movie={movie}
+        actions={
+          <MovieDelete
+            action={deleteMovieAction}
+            movieId={movie.movie_pk}
+            movieTitle={movie.title}
+          />
+        }
+      />
 
       <section className="mt-m">
         <h2 className="mb-s text-2xl font-semibold">Anmeldelser</h2>
