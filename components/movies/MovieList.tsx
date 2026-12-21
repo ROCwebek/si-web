@@ -12,7 +12,7 @@ export function MovieList({ movies }: MovieListProps) {
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-s lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-s md:grid-cols-4 xl:grid-cols-6">
       {movies.map((movie) => (
         <li key={movie.movie_pk}>
           <MovieCard movie={movie} />
