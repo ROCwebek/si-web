@@ -16,7 +16,3 @@ export type LoginFormState = {
   error: string;
   email: string;
 };
-
-export type AuthProfile = {
-  userId: string;
-};

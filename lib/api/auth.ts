@@ -1,8 +1,8 @@
 import "server-only";
 
-import type { AuthProfile, LoginInput, LoginResponse } from "@/types/auth";
+import type { LoginInput, LoginResponse } from "@/types/auth";
 
-import { getApiUrl } from "./api-url";
+import { apiFetch } from "./client";
 
 type ErrorResponse = {
   message: string | string[];
@@ -13,14 +13,7 @@ type LoginResult =
   | { ok: false; error: string };
 
 export async function login(input: LoginInput): Promise<LoginResult> {
-  const response = await fetch(getApiUrl("auth/login"), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(input),
-    cache: "no-store",
-  });
+  const response = await apiFetch("auth/login", { method: "POST", body: input });
 
   if (response.status === 400 || response.status === 401) {
     const body: ErrorResponse = await response.json();
@@ -36,19 +29,4 @@ export async function login(input: LoginInput): Promise<LoginResult> {
   }
 
   return { ok: true, data: await response.json() };
-}
-
-export async function getAuthProfile(accessToken: string): Promise<AuthProfile> {
-  const response = await fetch(getApiUrl("auth/profile"), {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error(`Auth profile request failed (HTTP ${response.status}).`);
-  }
-
-  return response.json();
 }

@@ -4,16 +4,16 @@ import { revalidatePath } from "next/cache";
 
 import { deleteUser } from "@/lib/api/users";
 import { requireAdmin } from "@/lib/require-admin";
-import type { UserDeleteState } from "@/types/user";
+import type { DeleteState } from "@/types/delete";
 
-const deleteFailedState: UserDeleteState = {
+const deleteFailedState: DeleteState = {
   error: "Kunne ikke slette brugeren. Prøv igen senere.",
 };
 
 export async function deleteUserAction(
-  _previousState: UserDeleteState,
+  _previousState: DeleteState,
   formData: FormData,
-): Promise<UserDeleteState> {
+): Promise<DeleteState> {
   const accessToken = await requireAdmin();
   const userId = String(formData.get("user_id") ?? "").trim();
 

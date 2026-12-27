@@ -4,16 +4,16 @@ import { revalidatePath } from "next/cache";
 
 import { deleteReview } from "@/lib/api/reviews";
 import { requireAdmin } from "@/lib/require-admin";
-import type { ReviewDeleteState } from "@/types/review";
+import type { DeleteState } from "@/types/delete";
 
-const deleteFailedState: ReviewDeleteState = {
+const deleteFailedState: DeleteState = {
   error: "Kunne ikke slette anmeldelsen. Prøv igen senere.",
 };
 
 export async function deleteReviewAction(
-  _previousState: ReviewDeleteState,
+  _previousState: DeleteState,
   formData: FormData,
-): Promise<ReviewDeleteState> {
+): Promise<DeleteState> {
   const accessToken = await requireAdmin();
   const movieId = String(formData.get("movie_id") ?? "").trim();
   const userId = String(formData.get("user_id") ?? "").trim();
