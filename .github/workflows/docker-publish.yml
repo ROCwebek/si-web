@@ -14,8 +14,6 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/rocwebek/seenit-web-frontend
-  # Bages ind i Next.js ved build – bruges af browseren til at kalde API'et
-  NEXT_PUBLIC_API_URL: https://api.2-29-189-168.sslip.io
 
 jobs:
   build:
@@ -48,8 +46,6 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64
-          build-args: |
-            NEXT_PUBLIC_API_URL=${{ env.NEXT_PUBLIC_API_URL }}
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.event.workflow_run.head_sha || github.sha }}
