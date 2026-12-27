@@ -5,9 +5,10 @@ import { redirect } from "next/navigation";
 
 import { createMovie, deleteMovie } from "@/lib/api/movies";
 import { requireAdmin } from "@/lib/require-admin";
-import type { MovieDeleteState, MovieFormState } from "@/types/movie";
+import type { DeleteState } from "@/types/delete";
+import type { MovieFormState } from "@/types/movie";
 
-const deleteFailedState: MovieDeleteState = {
+const deleteFailedState: DeleteState = {
   error: "Kunne ikke slette filmen. Prøv igen senere.",
 };
 
@@ -68,9 +69,9 @@ export async function createMovieAction(
 }
 
 export async function deleteMovieAction(
-  _previousState: MovieDeleteState,
+  _previousState: DeleteState,
   formData: FormData,
-): Promise<MovieDeleteState> {
+): Promise<DeleteState> {
   const accessToken = await requireAdmin();
   const movieId = String(formData.get("movie_id") ?? "").trim();
 

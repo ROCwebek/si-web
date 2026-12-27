@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 
 import { deleteMovieAction } from "@/app/actions/movies";
 import { deleteReviewAction } from "@/app/actions/reviews";
-import { MovieDelete } from "@/components/movies/MovieDelete";
 import { MovieDetails } from "@/components/movies/MovieDetails";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
-import { ReviewDelete } from "@/components/reviews/ReviewDelete";
 import { Button } from "@/components/ui/Button";
+import { ConfirmDelete } from "@/components/ui/ConfirmDelete";
 import { getMovie } from "@/lib/api/movies";
 import { getMovieReviews } from "@/lib/api/reviews";
 import { requireAdmin } from "@/lib/require-admin";
@@ -50,11 +49,14 @@ export default async function MoviePage({
       <MovieDetails
         movie={movie}
         actions={
-          <MovieDelete
+          <ConfirmDelete
             action={deleteMovieAction}
-            movieId={movie.movie_pk}
-            movieTitle={movie.title}
-          />
+            fields={{ movie_id: movie.movie_pk }}
+            label="Slet film"
+          >
+            Er du sikker på, at du vil slette «{movie.title}»? Det kan ikke
+            fortrydes.
+          </ConfirmDelete>
         }
       />
 
@@ -70,12 +72,19 @@ export default async function MoviePage({
                 <ReviewCard
                   review={review}
                   actions={
-                    <ReviewDelete
+                    <ConfirmDelete
                       action={deleteReviewAction}
-                      movieId={movie.movie_pk}
-                      userId={review.user_pk}
-                      userName={review.user_name}
-                    />
+                      fields={{
+                        movie_id: movie.movie_pk,
+                        user_id: review.user_pk,
+                      }}
+                      label="Slet anmeldelse"
+                      ariaLabel={`Slet anmeldelse fra ${review.user_name}`}
+                      size="sm"
+                    >
+                      Er du sikker på, at du vil slette anmeldelsen fra «
+                      {review.user_name}»? Det kan ikke fortrydes.
+                    </ConfirmDelete>
                   }
                 />
               </li>

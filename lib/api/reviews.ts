@@ -2,17 +2,12 @@ import "server-only";
 
 import type { Review } from "@/types/review";
 
-import { getApiUrl } from "./api-url";
+import { apiRequest } from "./client";
 
 export async function getMovieReviews(movieId: string): Promise<Review[]> {
-  const response = await fetch(
-    getApiUrl(`movies/${encodeURIComponent(movieId)}/reviews`),
-    { cache: "no-store" },
+  const response = await apiRequest(
+    `movies/${encodeURIComponent(movieId)}/reviews`,
   );
-
-  if (!response.ok) {
-    throw new Error(`Movie reviews request failed (HTTP ${response.status}).`);
-  }
 
   return response.json();
 }
@@ -22,20 +17,8 @@ export async function deleteReview(
   userId: string,
   accessToken: string,
 ): Promise<void> {
-  const response = await fetch(
-    getApiUrl(
-      `movies/${encodeURIComponent(movieId)}/reviews/${encodeURIComponent(userId)}`,
-    ),
-    {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-      cache: "no-store",
-    },
+  await apiRequest(
+    `movies/${encodeURIComponent(movieId)}/reviews/${encodeURIComponent(userId)}`,
+    { method: "DELETE", accessToken },
   );
-
-  if (!response.ok) {
-    throw new Error(`Review deletion failed (HTTP ${response.status}).`);
-  }
 }

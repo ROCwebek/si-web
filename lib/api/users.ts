@@ -2,30 +2,16 @@ import "server-only";
 
 import type { User } from "@/types/user";
 
-import { getApiUrl } from "./api-url";
+import { apiFetch, apiRequest } from "./client";
 
 export async function getUsers(accessToken: string): Promise<User[]> {
-  const response = await fetch(getApiUrl("users"), {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error(`Users request failed (HTTP ${response.status}).`);
-  }
+  const response = await apiRequest("users", { accessToken });
 
   return response.json();
 }
 
 export async function getMyProfile(accessToken: string): Promise<User | null> {
-  const response = await fetch(getApiUrl("users/my-profile"), {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    cache: "no-store",
-  });
+  const response = await apiFetch("users/my-profile", { accessToken });
 
   if (response.status === 401 || response.status === 404) {
     return null;
@@ -42,15 +28,8 @@ export async function deleteUser(
   userId: string,
   accessToken: string,
 ): Promise<void> {
-  const response = await fetch(getApiUrl(`users/${encodeURIComponent(userId)}`), {
+  await apiRequest(`users/${encodeURIComponent(userId)}`, {
     method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    cache: "no-store",
+    accessToken,
   });
-
-  if (!response.ok) {
-    throw new Error(`User deletion failed (HTTP ${response.status}).`);
-  }
 }

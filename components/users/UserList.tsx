@@ -1,15 +1,12 @@
 import { Avatar } from "@/components/ui/Avatar";
-import type { User, UserDeleteState } from "@/types/user";
-
-import { UserDelete } from "./UserDelete";
+import { ConfirmDelete } from "@/components/ui/ConfirmDelete";
+import type { DeleteAction } from "@/types/delete";
+import type { User } from "@/types/user";
 
 type UserListProps = {
   users: User[];
   currentUserId: string;
-  deleteAction: (
-    state: UserDeleteState,
-    formData: FormData,
-  ) => Promise<UserDeleteState>;
+  deleteAction: DeleteAction;
 };
 
 export function UserList({
@@ -56,11 +53,15 @@ export function UserList({
               <td className="p-s">{user.role}</td>
               <td className="p-s text-right">
                 {user.user_pk !== currentUserId && (
-                  <UserDelete
+                  <ConfirmDelete
                     action={deleteAction}
-                    userId={user.user_pk}
-                    userName={user.user_name}
-                  />
+                    fields={{ user_id: user.user_pk }}
+                    label="Slet"
+                    ariaLabel={`Slet ${user.user_name}`}
+                    size="sm"
+                  >
+                    Slet «{user.user_name}»? Det kan ikke fortrydes.
+                  </ConfirmDelete>
                 )}
               </td>
             </tr>

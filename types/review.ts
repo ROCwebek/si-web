@@ -5,7 +5,3 @@ export type Review = {
   review: string;
   created_at: string;
 };
-
-export type ReviewDeleteState = {
-  error: string;
-};

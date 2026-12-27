@@ -19,8 +19,6 @@ export type CreateMovieInput = {
   genre_ids?: string[];
 };
 
-export type UpdateMovieInput = Partial<Omit<CreateMovieInput, "genre_ids">>;
-
 export type MovieFormState = {
   error: string;
   values: {
@@ -31,8 +29,4 @@ export type MovieFormState = {
     poster_url: string;
     genre_ids: string[];
   };
-};
-
-export type MovieDeleteState = {
-  error: string;
 };
