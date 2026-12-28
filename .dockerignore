@@ -2,3 +2,9 @@ node_modules
 .next
 .git
 .env*
+coverage
+__tests__
+docs
+.github
+*.log
+*.tsbuildinfo
