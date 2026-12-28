@@ -14,7 +14,7 @@ export default async function NewMoviePage() {
   const genres = await getGenres();
 
   return (
-    <main className="mx-auto max-w-[600px] p-s">
+    <main className="mx-auto w-full max-w-[600px] p-s">
       <h1 className="mb-s text-3xl font-semibold">Opret film</h1>
       <MovieForm action={createMovieAction} genres={genres} />
     </main>
