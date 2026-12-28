@@ -22,7 +22,7 @@ export default async function UsersPage() {
   }
 
   return (
-    <main className="p-s">
+    <main className="p-s max-w-[1440px] w-full m-auto">
       <h1 className="mb-s text-3xl font-semibold">Brugere</h1>
       <UserList
         users={users}

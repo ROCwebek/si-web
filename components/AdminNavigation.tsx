@@ -17,7 +17,7 @@ export function AdminNavigation() {
     <header className="w-full border-b border-light-grey bg-white">
       <nav
         aria-label="Administration"
-        className="mx-auto flex min-h-2xl max-w-[1440px] items-center gap-xl px-ml"
+        className="mx-auto flex min-h-2xl max-w-[1440px] items-center gap-xl px-s"
       >
         <div className="flex items-center gap-xs">
           <span className="text-2xl font-bold text-purple">SeenIt</span>

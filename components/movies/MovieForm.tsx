@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { ErrorMessage } from "@/components/ui/ErrorMessage";
@@ -27,6 +27,11 @@ const initialState: MovieFormState = {
 
 export function MovieForm({ action, genres }: MovieFormProps) {
   const [state, formAction, isPending] = useActionState(action, initialState);
+  const [selectedIds, setSelectedIds] = useState(state.values.genre_ids);
+  const sortedGenres = [...genres].sort((a, b) => a.name.localeCompare(b.name, "da"));
+  const selectedNames = sortedGenres
+    .filter((genre) => selectedIds.includes(genre.genre_pk))
+    .map((genre) => genre.name);
 
   return (
     <form action={formAction} className="flex flex-col gap-s">
@@ -91,19 +96,47 @@ export function MovieForm({ action, genres }: MovieFormProps) {
         {genres.length === 0 ? (
           <p>Der er ingen genrer at vælge.</p>
         ) : (
-          <div className="flex flex-wrap gap-xs">
-            {genres.map((genre) => (
-              <label key={genre.genre_pk} className="flex items-center gap-4xs">
-                <input
-                  type="checkbox"
-                  name="genre_ids"
-                  value={genre.genre_pk}
-                  defaultChecked={state.values.genre_ids.includes(genre.genre_pk)}
-                />
-                {genre.name}
-              </label>
-            ))}
-          </div>
+          <details
+            className="rounded-md border border-dark-grey"
+            onBlur={(event) => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                event.currentTarget.open = false;
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
+          >
+            <summary className="cursor-pointer px-xs py-3xs">
+              {selectedNames.join(", ") || "Vælg en eller flere genrer"}
+            </summary>
+            <div className="max-h-[240px] overflow-y-auto border-t border-light-grey">
+              {sortedGenres.map(({ genre_pk: id, name }) => (
+                <label
+                  key={id}
+                  className="flex cursor-pointer items-center gap-3xs px-xs py-3xs hover:bg-purple/10"
+                >
+                  <input
+                    type="checkbox"
+                    name="genre_ids"
+                    value={id}
+                    checked={selectedIds.includes(id)}
+                    onChange={(event) => {
+                      const checked = event.target.checked;
+                      setSelectedIds((ids) =>
+                        checked ? [...ids, id] : ids.filter((item) => item !== id),
+                      );
+                    }}
+                    className="accent-purple"
+                  />
+                  {name}
+                </label>
+              ))}
+            </div>
+          </details>
         )}
       </fieldset>
 
