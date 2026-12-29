@@ -42,7 +42,7 @@ export default async function MoviePage({
   const reviews = await getMovieReviews(movie.movie_pk);
 
   return (
-    <main className="p-s">
+    <main className="p-s max-w-[1440px] w-full m-auto">
       <Button href="/movies" variant="neutral" size="sm" className="mb-s">
         Tilbage til film
       </Button>

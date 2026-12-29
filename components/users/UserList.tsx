@@ -41,7 +41,7 @@ export function UserList({
           {users.map((user) => (
             <tr
               key={user.user_pk}
-              className="border-b border-light-grey last:border-b-0"
+              className="border-b border-light-grey last:border-b-0 text-[#000]"
             >
               <td className="p-s">
                 <div className="flex items-center gap-xs">
